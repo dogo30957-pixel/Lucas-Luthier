@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel do Lojista | Lucas Luthier MOC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page">
+  <main>
+    <!-- LOGIN -->
+    <section id="login-view" class="admin-panel login-box" aria-labelledby="login-title">
+      <div class="admin-header"><h1 id="login-title">Área do Lojista</h1></div>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" id="login-btn" class="btn btn-gold btn-full">Entrar</button>
+        <div id="login-msg" class="form-msg error" role="alert" hidden></div>
+      </form>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="panel-view" class="admin-panel" aria-labelledby="panel-title" hidden>
+      <div class="admin-header">
+        <h1 id="panel-title">Painel do Lojista Lucas Luthier MOC</h1>
+        <button type="button" id="logout-btn" class="btn btn-gold">Sair</button>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+        <button type="button" class="admin-tab-btn active" role="tab" aria-selected="true" aria-controls="tab-products" data-tab="tab-products">Gerenciar Produtos</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="tab-specialties" data-tab="tab-specialties">Especialidades (Instrumentos)</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="tab-faq" data-tab="tab-faq">Gerenciar FAQ (Dúvidas)</button>
+      </div>
+
+      <div id="panel-msg" class="form-msg" role="status" hidden></div>
+
+      <!-- PRODUTOS -->
+      <div id="tab-products" class="admin-tab-content active" role="tabpanel">
+        <form id="product-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prod-name">Nome do Produto *</label>
+              <input type="text" id="prod-name" maxlength="120" placeholder="Ex: Saxofone Alto Yamaha YAS-280" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-price">Valor (R$) *</label>
+              <input type="text" id="prod-price" inputmode="decimal" maxlength="14" placeholder="Ex: 7.500,00" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-category">Categoria *</label>
+              <select id="prod-category">
+                <option value="Sopros">Sopros</option>
+                <option value="Cordas">Cordas</option>
+                <option value="Acessórios">Acessórios</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prod-condition">Condição &amp; Status *</label>
+              <select id="prod-condition">
+                <option value="Revisado / Seminovo">Revisado / Seminovo</option>
+                <option value="Novo">Novo</option>
+                <option value="Restaurado">Restaurado</option>
+                <option value="Reservado">Reservado</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="prod-image">Foto do Produto (JPEG, PNG ou WebP, até 3 MB) *</label>
+              <input type="file" id="prod-image" accept="image/jpeg,image/png,image/webp" required />
+            </div>
+            <div class="form-group full">
+              <label for="prod-desc">Descrição rápida (opcional)</label>
+              <textarea id="prod-desc" rows="2" maxlength="500" placeholder="Ex: Acompanha case original, boquilha e revisão completa."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" id="product-btn" class="btn btn-gold btn-full">+ Adicionar Produto na Loja</button>
+            </div>
+          </div>
+        </form>
+        <div class="admin-list">
+          <h2>Produtos na Vitrine</h2>
+          <div id="admin-products-list"></div>
+        </div>
+      </div>
+
+      <!-- ESPECIALIDADES -->
+      <div id="tab-specialties" class="admin-tab-content" role="tabpanel">
+        <form id="specialty-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="spec-group">Família / Seção *</label>
+              <select id="spec-group">
+                <option value="madeiras">Madeiras</option>
+                <option value="metais">Metais (Pistos e Rotores)</option>
+                <option value="cordas">Cordas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="spec-name">Instrumento ou Serviço *</label>
+              <input type="text" id="spec-name" maxlength="200" placeholder="Ex: Violino, Viola e Violoncelo" required />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-gold btn-full">+ Adicionar na Lista de Especialidades</button>
+            </div>
+          </div>
+        </form>
+        <div class="admin-list">
+          <h2>Itens Exibidos nas Seções</h2>
+          <div id="admin-specialties-list"></div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div id="tab-faq" class="admin-tab-content" role="tabpanel">
+        <form id="faq-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="faq-question-input">Pergunta Frequente *</label>
+              <input type="text" id="faq-question-input" maxlength="250" placeholder="Ex: Vocês aceitam instrumento usado como parte do pagamento?" required />
+            </div>
+            <div class="form-group full">
+              <label for="faq-answer-input">Resposta *</label>
+              <textarea id="faq-answer-input" rows="3" maxlength="1500" placeholder="Escreva a resposta clara para seus clientes..." required></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-gold btn-full">+ Adicionar Pergunta na FAQ</button>
+            </div>
+          </div>
+        </form>
+        <div class="admin-list">
+          <h2>Perguntas Cadastradas no Site</h2>
+          <div id="admin-faq-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
