@@ -1,0 +1,14 @@
+[
+  {
+    "id": "avaliacao-inicial",
+    "title": "Avaliação de instrumentos usados",
+    "description": "Envie os detalhes do seu instrumento para receber uma análise inicial.",
+    "label": "Atendimento personalizado"
+  },
+  {
+    "id": "manutencao",
+    "title": "Agende uma manutenção",
+    "description": "Conte o que seu instrumento precisa e indique a melhor data para você.",
+    "label": "Agendamento"
+  }
+]
