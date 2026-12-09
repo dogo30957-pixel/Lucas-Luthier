@@ -1,0 +1,39 @@
+/* Etapas 2-5: menu mobile, busca, modal, ofertas, formulários, animações */
+.menu-toggle{display:none;background:none;border:1px solid rgba(200,155,60,.45);color:var(--gold);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font-family:inherit}
+@media(max-width:960px){.menu-toggle{display:inline-block}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#14110f;padding:16px 20px 20px;gap:14px;border-bottom:1px solid rgba(200,155,60,.2)}}
+.offer-banner{max-width:960px;margin:0 auto 24px;background:linear-gradient(135deg,#c89b3c,#e3b95a);color:#14110f;border-radius:10px;padding:14px 20px;font-weight:700;text-align:center}
+.search-row{max-width:520px;margin:0 auto 20px}
+.search-row input{width:100%;padding:12px 16px;border:1px solid #d5cbc0;border-radius:999px;font-family:inherit;font-size:.95rem}
+.product-promo{position:absolute;bottom:12px;left:12px;background:var(--danger);color:#fff;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:6px;text-transform:uppercase}
+.product-featured{position:absolute;bottom:12px;right:12px;background:var(--gold);color:var(--bg-dark);font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:6px;text-transform:uppercase}
+.btn-outline{background:#fff;color:var(--text-dark);border:1.5px solid var(--border-light)}
+.btn-outline:hover{border-color:var(--gold);transform:translateY(-2px)}
+.product-body .btn+.btn{margin-top:8px}
+.product-card,.card{animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,12,10,.85);z-index:999;overflow-y:auto;padding:24px 16px;display:flex;justify-content:center;align-items:flex-start}
+.modal{background:#fff;width:100%;max-width:860px;border-radius:14px;padding:24px;margin:16px auto;position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.modal-close{position:absolute;top:10px;right:10px;background:#eee;border:none;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.gallery-main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#f3ede4}
+.gallery-thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.gallery-thumbs button{border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;overflow:hidden;width:64px;height:64px}
+.gallery-thumbs button[aria-current="true"]{border-color:var(--gold)}
+.gallery-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-info{display:flex;flex-direction:column;gap:10px}
+.modal-info h2{font-size:1.9rem;padding-right:30px}
+.modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+@media(max-width:760px){.modal{grid-template-columns:1fr}}
+.request-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.request-card form{display:grid;gap:14px;margin-top:14px}
+.request-card input,.request-card select,.request-card textarea{padding:11px 14px;border:1px solid #d5cbc0;border-radius:8px;font-family:inherit;font-size:.95rem;width:100%}
+.request-card label{font-size:.85rem;font-weight:600;display:block;margin-bottom:4px}
+.request-note{font-size:.82rem;color:var(--text-muted-dark)}
+.requests-section{background:#fff;border-top:1px solid var(--border-light)}
+.admin-loading{color:#fff;text-align:center;padding:60px}
+.checkbox-row{flex-direction:row!important;align-items:center;gap:8px!important}
+.checkbox-row input{width:auto}
+.admin-item-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.admin-item select{padding:6px 8px;border-radius:6px;border:1px solid #d5cbc0;font-family:inherit}
+.btn-sm{padding:7px 12px;font-size:.8rem}
+.promo-static{position:static;display:inline-block}
