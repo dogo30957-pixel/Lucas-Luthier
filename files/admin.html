@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel administrativo | Lucas Luthier MOC</title>
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <section class="admin-card" id="login-view" aria-labelledby="login-title">
+        <p class="eyebrow">Lucas Luthier MOC</p>
+        <h1 id="login-title">Painel administrativo</h1>
+        <p>Entre com o token configurado no servidor para gerenciar o catálogo.</p>
+        <form id="login-form">
+          <label for="admin-token">Token administrativo</label>
+          <input id="admin-token" type="password" required autocomplete="current-password" />
+          <button type="submit">Entrar</button>
+          <p class="form-message" id="login-message" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="admin-card is-hidden" id="panel-view" aria-labelledby="panel-title">
+        <div class="panel-header">
+          <div><p class="eyebrow">Conteúdo</p><h1 id="panel-title">Produtos</h1></div>
+          <button class="button button--secondary" id="logout-button" type="button">Sair</button>
+        </div>
+        <form class="product-form" id="product-form">
+          <input id="product-id" type="hidden" />
+          <label>Nome<input id="product-name" required /></label>
+          <label>Categoria<input id="product-category" required /></label>
+          <label>Preço<input id="product-price" placeholder="Sob consulta" /></label>
+          <label class="wide">Descrição<textarea id="product-description" rows="3"></textarea></label>
+          <label class="wide">Caminho da imagem<input id="product-image" placeholder="./assets/images/produto.svg" /></label>
+          <label class="checkbox"><input id="product-active" type="checkbox" checked /> Disponível no catálogo</label>
+          <label class="checkbox"><input id="product-featured" type="checkbox" /> Produto em destaque</label>
+          <label class="checkbox"><input id="product-sold" type="checkbox" /> Produto vendido</label>
+          <label>Etiqueta promocional<input id="product-promo" placeholder="Ex.: Oferta especial" /></label>
+          <div class="form-actions wide"><button type="submit">Salvar produto</button><button class="button--secondary" id="clear-form" type="button">Limpar</button></div>
+          <p class="form-message wide" id="panel-message" role="status"></p>
+        </form>
+        <div class="admin-table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Status</th><th>Ações</th></tr></thead><tbody id="products-table"></tbody></table></div>
+      </section>
+    </main>
+    <script src="./js/admin.js"></script>
+  </body>
+</html>
