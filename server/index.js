@@ -11,7 +11,11 @@ const client = new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:2
 const dbName = process.env.MONGODB_DB || "lucas_luthier";
 const jwtSecret = process.env.JWT_SECRET || "change-me";
 let db;
-app.use(cors({ origin: "http://localhost:5173" }));
+const allowedOrigins = new Set(["http://localhost:5173", process.env.FRONTEND_URL].filter(Boolean));
+app.use(cors({ origin: (origin, callback) => {
+  if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+  return callback(new Error("Origem não autorizada"));
+} }));
 app.use(express.json({ limit: "12mb" }));
 const clean = ({ _id, ...rest }) => ({ ...rest, id: _id?.toString?.() });
 const oid = (value) => ObjectId.isValid(value) ? new ObjectId(value) : null;
